@@ -1,12 +1,16 @@
 return {
   "neovim/nvim-lspconfig",
-  dependencies = { "saghen/blink.cmp" },
-
   opts = {
+    diagnostics = {
+      virtual_text = false,
+      signs = false,
+      underline = false,
+      update_in_insert = false,
+      severity_sort = true,
+    },
     servers = {
       lua_ls = {},
       pylsp = {
-        cmd = { vim.fn.stdpath("data") .. "/mason/bin/pylsp" }, -- ici, pas dans plugins
         settings = {
           pylsp = {
             plugins = {
@@ -19,12 +23,4 @@ return {
       },
     },
   },
-
-  config = function(_, opts)
-    local lspconfig = require("lspconfig")
-    for server, config in pairs(opts.servers) do
-      config.capabilities = require("blink.cmp").get_lsp_capabilities(config.capabilities)
-      lspconfig[server].setup(config)
-    end
-  end,
 }

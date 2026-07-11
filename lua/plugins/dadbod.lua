@@ -24,35 +24,6 @@ return {
       vim.g.db_ui_win_position = "left"
       vim.g.db_ui_winwidth = 40
 
-      -- Icônes
-      vim.g.db_ui_icons = {
-        expanded = {
-          db = "▾ ",
-          buffers = "▾ ",
-          saved_queries = "▾ ",
-          schemas = "▾ ",
-          schema = "▾ פּ",
-          tables = "▾ 藺",
-          table = "▾ ",
-        },
-        collapsed = {
-          db = "▸ ",
-          buffers = "▸ ",
-          saved_queries = "▸ ",
-          schemas = "▸ ",
-          schema = "▸ פּ",
-          tables = "▸ 藺",
-          table = "▸ ",
-        },
-        saved_query = "",
-        new_query = "璘",
-        tables = "離",
-        buffers = "﬘",
-        add_connection = "",
-        connection_ok = "✓",
-        connection_error = "✕",
-      }
-
       -- Keymaps pour vim-dadbod
       vim.keymap.set("n", "<leader>db", "<cmd>DBUIToggle<cr>", { desc = "Toggle DBUI" })
       vim.keymap.set("n", "<leader>df", "<cmd>DBUIFindBuffer<cr>", { desc = "DBUI Find buffer" })
@@ -66,21 +37,24 @@ return {
     "kristijanhusak/vim-dadbod-completion",
     dependencies = "tpope/vim-dadbod",
     ft = { "sql", "mysql", "plsql" },
-    init = function()
-      -- Configuration de l'autocomplétion pour les fichiers SQL
-      vim.api.nvim_create_autocmd("FileType", {
-        pattern = { "sql", "mysql", "plsql" },
-        callback = function()
-          local cmp = require("cmp")
-          cmp.setup.buffer({
-            sources = {
-              { name = "vim-dadbod-completion" },
-              { name = "buffer" },
-            },
-          })
-        end,
-      })
+  },
+
+  {
+    "saghen/blink.cmp",
+    opts = function(_, opts)
+      opts.sources = opts.sources or {}
+      opts.sources.providers = opts.sources.providers or {}
+      opts.sources.per_filetype = opts.sources.per_filetype or {}
+
+      opts.sources.providers.dadbod = {
+        name = "Dadbod",
+        module = "vim_dadbod_completion.blink",
+      }
+
+      local sql_sources = { "lsp", "path", "snippets", "dadbod", "buffer" }
+      for _, filetype in ipairs({ "sql", "mysql", "plsql" }) do
+        opts.sources.per_filetype[filetype] = sql_sources
+      end
     end,
   },
 }
-

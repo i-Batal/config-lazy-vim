@@ -127,26 +127,10 @@ vim.api.nvim_create_autocmd("BufEnter", {
   end,
 })
 
--- ╔══════════════════════════════════════════════════════════════════════════╗
--- ║  Configuration Telescope                                                 ║
--- ╚══════════════════════════════════════════════════════════════════════════╝
-
-vim.api.nvim_create_autocmd("FileType", {
-  pattern = "TelescopePrompt",
-  callback = function()
-    local t = function(str)
-      return vim.api.nvim_replace_termcodes(str, true, true, true)
-    end
-    -- Navigation dans le menu avec Ctrl+k/l
-    map("i", "<C-k>", t("<C-n>"), { buffer = true }) -- item suivant (bas)
-    map("i", "<C-l>", t("<C-p>"), { buffer = true }) -- item précédent (haut)
-  end,
-})
-
--- ╔══════════════════════════════════════════════════════════════════════════╗
--- ║  Configuration blink.cmp (completion) via plugin                         ║
--- ║  Note: Déjà configuré dans lua/plugins/completion.lua                    ║
--- ╚══════════════════════════════════════════════════════════════════════════╝
+-- dbt: actions contextuelles sur le modèle courant
+map("n", "<leader>dm", function()
+  require("config.dbt").menu()
+end, { desc = "dbt: modèle courant" })
 
 -- Default keymaps that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/keymaps.lua
 -- Add any additional keymaps here

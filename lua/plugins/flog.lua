@@ -9,18 +9,4 @@ return {
   dependencies = {
     "tpope/vim-fugitive",
   },
-  config = function()
-    -- Appliquer le layout JKLM au buffer Flog
-    vim.api.nvim_create_autocmd("FileType", {
-      pattern = "floggraph",
-      callback = function()
-        local opts = { buffer = true, noremap = true, silent = true }
-        vim.keymap.set("n", "j", "h", opts)
-        vim.keymap.set("n", "k", "j", opts)
-        vim.keymap.set("n", "l", "k", opts)
-        vim.keymap.set("n", "m", "l", opts)
-      end,
-    })
-  end,
 }
-
