@@ -132,5 +132,16 @@ map("n", "<leader>dm", function()
   require("config.dbt").menu()
 end, { desc = "dbt: modèle courant" })
 
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = { "sql", "mysql", "plsql" },
+  callback = function(ev)
+    map("n", "gd", function()
+      if not require("config.dbt").goto_definition() then
+        vim.lsp.buf.definition()
+      end
+    end, { buffer = ev.buf, desc = "Aller à la définition dbt/LSP" })
+  end,
+})
+
 -- Default keymaps that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/keymaps.lua
 -- Add any additional keymaps here
