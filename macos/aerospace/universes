@@ -1,0 +1,78 @@
+#!/bin/zsh
+set -eu
+
+AS=/opt/homebrew/bin/aerospace
+state_dir="$HOME/Library/Caches/aerospace-universes"
+mkdir -p "$state_dir"
+
+focused() { "$AS" list-workspaces --focused --format '%{workspace}'; }
+remember() {
+  case "$1" in
+    T[0-9])
+      printf '%s\n' "$1" > "$state_dir/travail"
+      printf '%s\n' travail > "$state_dir/last-universe"
+      ;;
+    [0-9])
+      printf '%s\n' "$1" > "$state_dir/perso"
+      printf '%s\n' perso > "$state_dir/last-universe"
+      ;;
+  esac
+}
+
+case "${1:-}" in
+  toggle)
+    current=$(focused)
+    if [[ "$current" == T[0-9] ]]; then
+      exec "$0" perso
+    elif [[ "$current" == [0-9] ]]; then
+      exec "$0" travail
+    elif [[ -r "$state_dir/last-universe" ]] && [[ $(<"$state_dir/last-universe") == travail ]]; then
+      exec "$0" perso
+    else
+      exec "$0" travail
+    fi
+    ;;
+  record)
+    remember "${2:-}"
+    case "${2:-}" in
+      T[0-9]) /opt/homebrew/bin/borders active_color=0xffc6a0f6 &! ;;
+      [0-9]) /opt/homebrew/bin/borders active_color=0xffb9fbc0 &! ;;
+    esac
+    ;;
+  number|move)
+    number="${2:-}"
+    [[ "$number" == [0-9] ]] || exit 2
+    current=$(focused)
+    if [[ "$current" == T[0-9] ]]; then number="T$number"; fi
+    if [[ "$1" == number ]]; then
+      "$AS" workspace "$number"
+    else
+      "$AS" move-node-to-workspace "$number"
+    fi
+    ;;
+  other-window)
+    current=$(focused)
+    if [[ "$current" == T[0-9] ]]; then
+      target="${current#T}"
+    elif [[ "$current" == [0-9] ]]; then
+      target="T$current"
+    else
+      exit 1
+    fi
+    "$AS" move-node-to-workspace "$target"
+    ;;
+  perso|travail)
+    current=$(focused)
+    remember "$current"
+    target=1
+    [[ "$1" == travail ]] && target=T1
+    if [[ -r "$state_dir/$1" ]]; then
+      saved=$(<"$state_dir/$1")
+      if [[ "$1" == perso && "$saved" == [0-9] ]] || [[ "$1" == travail && "$saved" == T[0-9] ]]; then
+        target="$saved"
+      fi
+    fi
+    "$AS" workspace "$target"
+    ;;
+  *) exit 2 ;;
+esac

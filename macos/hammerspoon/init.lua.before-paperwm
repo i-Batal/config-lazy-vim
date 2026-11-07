@@ -1,0 +1,28 @@
+local executable = os.getenv("HOME") .. "/.config/aerospace/universes"
+local function switchUniverse(universe)
+  hs.task.new(executable, nil, { universe }):start()
+end
+local function startSwipe(swipe, fingers)
+  local currentSwipe, fired
+  swipe:start(fingers, function(direction, distance, id)
+    if id ~= currentSwipe then
+      currentSwipe, fired = id, false
+    end
+    if not fired and distance > 0.20 then
+      if direction == "left" then
+        fired = true
+        switchUniverse("travail")
+      elseif direction == "right" then
+        fired = true
+        switchUniverse("perso")
+      end
+    end
+  end)
+end
+
+universeSwipes = {
+  hs.loadSpoon("Swipe"),
+  dofile(os.getenv("HOME") .. "/.hammerspoon/Spoons/Swipe.spoon/init.lua"),
+}
+startSwipe(universeSwipes[1], 3)
+startSwipe(universeSwipes[2], 4)

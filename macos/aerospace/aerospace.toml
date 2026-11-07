@@ -1,0 +1,199 @@
+config-version = 2
+
+start-at-login = true
+auto-reload-config = true
+
+after-startup-command = [
+    'exec-and-forget open -na Ghostty.app --args -e nvim',
+    'exec-and-forget open -a Codex',
+    'exec-and-forget open -a "T3 Code (Beta)"',
+    'exec-and-forget open -a "Microsoft Teams"',
+    'exec-and-forget open -a Obsidian',
+    'exec-and-forget open -a WhatsApp',
+    'exec-and-forget open -a Messages',
+    'exec-and-forget open -a Finder',
+    'exec-and-forget "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --profile-directory=Default --new-window',
+    'exec-and-forget "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --profile-directory="Profile 2" --new-window',
+    'exec-and-forget "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --profile-directory="Profile 3" --new-window',
+    'exec-and-forget borders active_color=0xffb9fbc0 inactive_color=0xff313244 width=5.0',
+    'exec-and-forget sleep 2; ~/.config/aerospace/universes record "$(aerospace list-workspaces --focused --format "%{workspace}")"',
+]
+
+enable-normalization-flatten-containers = true
+enable-normalization-opposite-orientation-for-nested-containers = true
+
+default-root-container-layout = 'tiles'
+default-root-container-orientation = 'auto'
+accordion-padding = 24
+
+focus-follows-mouse.enabled = false
+automatically-unhide-macos-hidden-apps = false
+
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+
+persistent-workspaces = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'T0', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'T8', 'T9', 'AUX']
+exec-on-workspace-change = ['/bin/zsh', '-c', '"$HOME/.config/aerospace/universes" record "$AEROSPACE_FOCUSED_WORKSPACE"']
+
+gaps.inner.horizontal = 8
+gaps.inner.vertical = 8
+gaps.outer.left = 8
+gaps.outer.bottom = 8
+gaps.outer.top = 8
+gaps.outer.right = 8
+
+# Personal: 1 = Chrome Ilyess, 2 = Obsidian, 3 = Codex, 4 = WhatsApp
+# Work: T1 = Chrome Azert/ACCOR, T2 = Ghostty, T3 = T3 Code, T4 = Teams
+# Other existing assignments:
+# 5 = Finder
+# 6 = Messages
+# 7 = Empty workspace
+# 8 = Chrome Teams
+# 9 = Chrome Snowflake
+# 0 = Other Chrome windows
+
+on-window-detected = [
+    # The first matching callback wins, so keep Chrome-specific rules first.
+    { if = 'test %{app-bundle-id} = com.google.Chrome && test %{window-title} ~= "Azert"', run = ['move-node-to-workspace T1', 'layout floating'] },
+    { if = 'test %{app-bundle-id} = com.google.Chrome && test %{window-title} ~= "ACCOR"', run = ['move-node-to-workspace T1', 'layout floating'] },
+    { if = 'test %{app-bundle-id} = com.google.Chrome && test %{window-title} ~= "Microsoft Teams"', run = ['move-node-to-workspace 8', 'layout floating'] },
+    { if = 'test %{app-bundle-id} = com.google.Chrome && test %{window-title} ~= "Snowflake"', run = ['move-node-to-workspace 9', 'layout floating'] },
+    { if = 'test %{app-bundle-id} = com.google.Chrome && test %{window-title} ~= "Ilyess"', run = ['move-node-to-workspace 1', 'layout floating'] },
+    { if = 'test %{app-bundle-id} = com.google.Chrome', run = ['move-node-to-workspace 0', 'layout floating'] },
+    { if = 'test %{app-bundle-id} = com.mitchellh.ghostty', run = ['move-node-to-workspace T2', 'layout floating'] },
+    { if = 'test %{app-bundle-id} = com.t3tools.t3code', run = ['move-node-to-workspace T3', 'layout floating'] },
+    { if = 'test %{app-bundle-id} = com.openai.codex', run = ['move-node-to-workspace 3', 'layout floating'] },
+    { if = 'test %{app-bundle-id} = md.obsidian', run = ['move-node-to-workspace 2', 'layout floating'] },
+    { if = 'test %{app-bundle-id} = com.apple.finder', run = ['move-node-to-workspace 5', 'layout floating'] },
+    { if = 'test %{app-bundle-id} = net.whatsapp.WhatsApp', run = ['move-node-to-workspace 4', 'layout floating'] },
+    { if = 'test %{app-bundle-id} = com.apple.MobileSMS', run = ['move-node-to-workspace 6', 'layout floating'] },
+    { if = 'test %{app-bundle-id} = com.microsoft.teams2', run = ['move-node-to-workspace T4', 'layout floating'] },
+    { if = 'test %{app-bundle-id} = com.microsoft.teams', run = ['move-node-to-workspace T4', 'layout floating'] },
+
+    { if = 'test %{app-bundle-id} = com.apple.systempreferences', run = ['layout floating', 'move-node-to-workspace 5'] },
+    { if = 'test %{app-bundle-id} = org.pqrs.Karabiner-Elements.Settings', run = ['layout floating', 'move-node-to-workspace 5'] },
+
+    # Every app not matched above opens as a floating window.
+    { if = 'true', run = 'layout floating' },
+]
+
+# Keep both sets of numbered workspaces on the macOS main display.
+[workspace-to-monitor-force-assignment]
+0 = 'main'
+1 = 'main'
+2 = 'main'
+3 = 'main'
+4 = 'main'
+5 = 'main'
+6 = 'main'
+7 = 'main'
+8 = 'main'
+9 = 'main'
+T0 = 'main'
+T1 = 'main'
+T2 = 'main'
+T3 = 'main'
+T4 = 'main'
+T5 = 'main'
+T6 = 'main'
+T7 = 'main'
+T8 = 'main'
+T9 = 'main'
+AUX = ['secondary', 'main']
+
+[mode.main.binding]
+    # Layout
+    alt-slash = 'layout tiles horizontal vertical'
+    alt-comma = 'layout accordion horizontal vertical'
+    alt-h = 'layout horizontal'
+    alt-v = 'layout vertical'
+    alt-shift-h = 'layout horizontal'
+    alt-shift-v = 'layout vertical'
+    alt-f = 'fullscreen'
+
+    # Focus: same direction model as your Neovim config
+    alt-j = 'focus left'
+    alt-k = 'focus down'
+    alt-l = 'focus up'
+    alt-m = 'focus right'
+
+    # Move windows
+    alt-shift-j = 'move left'
+    alt-shift-k = 'move down'
+    alt-shift-l = 'move up'
+    alt-shift-m = 'move right'
+
+    # Workspaces: existing numbers are Perso; T-prefixed workspaces are Travail.
+    alt-0 = 'exec-and-forget ~/.config/aerospace/universes toggle'
+    alt-1 = 'exec-and-forget ~/.config/aerospace/universes number 1'
+    alt-2 = 'exec-and-forget ~/.config/aerospace/universes number 2'
+    alt-3 = 'exec-and-forget ~/.config/aerospace/universes number 3'
+    alt-4 = 'exec-and-forget ~/.config/aerospace/universes number 4'
+    alt-5 = 'exec-and-forget ~/.config/aerospace/universes number 5'
+    alt-6 = 'exec-and-forget ~/.config/aerospace/universes number 6'
+    alt-7 = 'exec-and-forget ~/.config/aerospace/universes number 7'
+    alt-8 = 'exec-and-forget ~/.config/aerospace/universes number 8'
+    alt-9 = 'exec-and-forget ~/.config/aerospace/universes number 9'
+    alt-minus = 'exec-and-forget ~/.config/aerospace/universes number 6'
+    alt-backtick = 'exec-and-forget ~/.config/aerospace/universes number 7'
+    ctrl-0 = 'exec-and-forget ~/.config/aerospace/universes number 0'
+    ctrl-1 = 'exec-and-forget ~/.config/aerospace/universes number 1'
+    ctrl-2 = 'exec-and-forget ~/.config/aerospace/universes number 2'
+    ctrl-3 = 'exec-and-forget ~/.config/aerospace/universes number 3'
+    ctrl-4 = 'exec-and-forget ~/.config/aerospace/universes number 4'
+    ctrl-5 = 'exec-and-forget ~/.config/aerospace/universes number 5'
+    ctrl-6 = 'exec-and-forget ~/.config/aerospace/universes number 6'
+    ctrl-7 = 'exec-and-forget ~/.config/aerospace/universes number 7'
+    ctrl-8 = 'exec-and-forget ~/.config/aerospace/universes number 8'
+    ctrl-9 = 'exec-and-forget ~/.config/aerospace/universes number 9'
+    ctrl-minus = 'exec-and-forget ~/.config/aerospace/universes number 6'
+    ctrl-backtick = 'exec-and-forget ~/.config/aerospace/universes number 7'
+    alt-equal = 'exec-and-forget ~/.config/aerospace/universes number 6'
+    alt-n = 'exec-and-forget ~/.config/aerospace/universes number 7'
+
+    # Move a window to a numbered workspace in the current universe.
+    alt-shift-0 = 'exec-and-forget ~/.config/aerospace/universes move 0'
+    alt-shift-1 = 'exec-and-forget ~/.config/aerospace/universes move 1'
+    alt-shift-2 = 'exec-and-forget ~/.config/aerospace/universes move 2'
+    alt-shift-3 = 'exec-and-forget ~/.config/aerospace/universes move 3'
+    alt-shift-4 = 'exec-and-forget ~/.config/aerospace/universes move 4'
+    alt-shift-5 = 'exec-and-forget ~/.config/aerospace/universes move 5'
+    alt-shift-6 = 'exec-and-forget ~/.config/aerospace/universes move 6'
+    alt-shift-7 = 'exec-and-forget ~/.config/aerospace/universes move 7'
+    alt-shift-8 = 'exec-and-forget ~/.config/aerospace/universes move 8'
+    alt-shift-9 = 'exec-and-forget ~/.config/aerospace/universes move 9'
+    alt-shift-minus = 'exec-and-forget ~/.config/aerospace/universes move 6'
+    alt-shift-backtick = 'exec-and-forget ~/.config/aerospace/universes move 7'
+    ctrl-shift-0 = 'exec-and-forget ~/.config/aerospace/universes move 0'
+    ctrl-shift-1 = 'exec-and-forget ~/.config/aerospace/universes move 1'
+    ctrl-shift-2 = 'exec-and-forget ~/.config/aerospace/universes move 2'
+    ctrl-shift-3 = 'exec-and-forget ~/.config/aerospace/universes move 3'
+    ctrl-shift-4 = 'exec-and-forget ~/.config/aerospace/universes move 4'
+    ctrl-shift-5 = 'exec-and-forget ~/.config/aerospace/universes move 5'
+    ctrl-shift-6 = 'exec-and-forget ~/.config/aerospace/universes move 6'
+    ctrl-shift-7 = 'exec-and-forget ~/.config/aerospace/universes move 7'
+    ctrl-shift-8 = 'exec-and-forget ~/.config/aerospace/universes move 8'
+    ctrl-shift-9 = 'exec-and-forget ~/.config/aerospace/universes move 9'
+    ctrl-shift-minus = 'exec-and-forget ~/.config/aerospace/universes move 6'
+    ctrl-shift-backtick = 'exec-and-forget ~/.config/aerospace/universes move 7'
+    alt-shift-u = 'exec-and-forget ~/.config/aerospace/universes other-window'
+    alt-ctrl-p = 'exec-and-forget ~/.config/aerospace/universes perso'
+    alt-ctrl-t = 'exec-and-forget ~/.config/aerospace/universes travail'
+
+    # Workspace / monitor helpers
+    alt-tab = 'workspace-back-and-forth'
+    alt-shift-tab = 'move-node-to-monitor --focus-follows-window --wrap-around next'
+
+    # Service mode
+    alt-shift-semicolon = 'mode service'
+
+[mode.service.binding]
+    esc = ['reload-config', 'mode main']
+    r = ['flatten-workspace-tree', 'mode main']
+    f = ['layout floating tiling', 'mode main']
+    b = ['balance-sizes', 'mode main']
+    backspace = ['close-all-windows-but-current', 'mode main']
+
+    alt-shift-j = ['join-with left', 'mode main']
+    alt-shift-k = ['join-with down', 'mode main']
+    alt-shift-l = ['join-with up', 'mode main']
+    alt-shift-m = ['join-with right', 'mode main']
