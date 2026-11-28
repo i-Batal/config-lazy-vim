@@ -6,3 +6,9 @@ debug
 foo.*
 *.log
 data
+
+# Local credentials and environment files
+.env
+.env.*
+*.secret
+secrets.zsh

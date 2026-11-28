@@ -124,6 +124,8 @@ AUX = ['secondary', 'main']
 
     # Workspaces: existing numbers are Perso; T-prefixed workspaces are Travail.
     alt-0 = 'exec-and-forget ~/.config/aerospace/universes toggle'
+    alt-sectionSign = 'exec-and-forget ~/.config/aerospace/universes toggle'
+    alt-shift-sectionSign = 'exec-and-forget ~/.config/aerospace/universes toggle'
     alt-1 = 'exec-and-forget ~/.config/aerospace/universes number 1'
     alt-2 = 'exec-and-forget ~/.config/aerospace/universes number 2'
     alt-3 = 'exec-and-forget ~/.config/aerospace/universes number 3'
