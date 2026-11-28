@@ -94,6 +94,8 @@ link_file "$ROOT/macos/hammerspoon/Spoons" "$HOME/.hammerspoon/Spoons"
 link_file "$ROOT/macos/karabiner/karabiner.json" "$HOME/.config/karabiner/karabiner.json"
 link_file "$ROOT/macos/neovide/config.toml" "$HOME/.config/neovide/config.toml"
 link_file "$ROOT/lazygit/config.yml" "$HOME/.config/lazygit/config.yml"
+link_file "$ROOT/macos/git/ignore" "$HOME/.config/git/ignore"
 link_file "$ROOT/macos/zsh/zshrc" "$HOME/.zshrc"
+link_file "$ROOT/macos/zsh/zprofile" "$HOME/.zprofile"
 
 echo "Termine. Consulte le README pour les autorisations et les secrets."

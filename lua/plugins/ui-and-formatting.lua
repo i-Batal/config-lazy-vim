@@ -19,19 +19,25 @@ return {
   {
     "stevearc/conform.nvim",
     init = function()
-      vim.api.nvim_create_autocmd("FileType", {
-        pattern = { "sql", "mysql", "plsql" },
-        callback = function()
-          vim.b.autoformat = false
-        end,
-      })
-
-      vim.api.nvim_create_user_command("Format", function()
+      local function format_buffer()
         require("conform").format({
           async = false,
           lsp_format = "never",
         })
-      end, { desc = "Format buffer manually" })
+      end
+
+      vim.api.nvim_create_autocmd("FileType", {
+        pattern = { "sql", "mysql", "plsql" },
+        callback = function(event)
+          vim.b.autoformat = false
+          vim.keymap.set("n", "<leader>F", format_buffer, {
+            buffer = event.buf,
+            desc = "Format SQL",
+          })
+        end,
+      })
+
+      vim.api.nvim_create_user_command("Format", format_buffer, { desc = "Format buffer manually" })
 
       vim.cmd([[cnoreabbrev <expr> format getcmdtype() == ':' && getcmdline() == 'format' ? 'Format' : 'format']])
     end,
